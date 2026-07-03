@@ -1,0 +1,23 @@
+{
+  "name": "chatgpt-web-prompt-mcp",
+  "version": "0.4.0",
+  "description": "MCP bridge that forwards image prompts and reference images to ChatGPT Web through a real Chrome CDP session.",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "chatgpt-web-prompt-mcp": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "login": "node login.mjs",
+    "check": "node --check server.mjs && node --check send_prompt.mjs && node --check login.mjs",
+    "smoke": "node scripts/smoke-tools-list.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.21.1",
+    "playwright": "^1.57.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
